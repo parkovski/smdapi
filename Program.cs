@@ -34,6 +34,7 @@ if (app.Environment.IsDevelopment())
 }
 
 string[] Times = ["09:00", "11:00", "14:00", "16:00"];
+string[] TuesdayTimes = ["09:00", "11:00", "14:00"];
 string[] FridayTimes = ["09:00", "12:00"];
 
 SQLiteAsyncConnection db = new("./appointments.db");
@@ -198,6 +199,8 @@ app.MapPost("/appointment/add/{date}", async (string date) => {
     string[] timesToInsert = Times;
     if (dateDate.DayOfWeek == DayOfWeek.Friday) {
         timesToInsert = FridayTimes;
+    } else if (dateDate.DayOfWeek == DayOfWeek.Tuesday) {
+        timesToInsert = TuesdayTimes;
     }
 
     int totalRows = 0;
@@ -239,6 +242,8 @@ app.MapPost("/appointment/addrange/{from}/{to}", async (string from, string to) 
         string[] timesToInsert = Times;
         if (date.DayOfWeek == DayOfWeek.Friday) {
             timesToInsert = FridayTimes;
+        } else if (date.DayOfWeek == DayOfWeek.Tuesday) {
+            timesToInsert = TuesdayTimes;
         }
         foreach (var time in timesToInsert) {
             var rows = await db.ExecuteAsync(
