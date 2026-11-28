@@ -110,7 +110,7 @@ app.MapGet("/appointment/booked", async () => {
     );
 
     if (rows.Count == 0) {
-        return Results.NotFound();
+        return Results.Text("[]", contentType: "application/json");
     }
 
     return Results.Json(rows);
